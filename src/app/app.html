@@ -1,0 +1,269 @@
+<!-- =====================
+ Register Form
+====================== -->
+
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card p-4 shadow-sm" style="width: 450px;">
+    <h2 class="card-title text-center mb-4">Customer Registration</h2>
+
+```
+<form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
+
+  <!-- Name -->
+  <div class="mb-4">
+    <label for="name" class="form-label fw-bold fs-6">Name</label>
+    <input
+      type="text"
+      id="name"
+      class="form-control form-control-lg"
+      required
+      name="name"
+      [(ngModel)]="customerToUpdate.name"
+      #nameModel="ngModel"
+    />
+    <div class="text-danger mt-1" *ngIf="nameModel.invalid && nameModel.touched">
+      Name is required
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="mb-4">
+    <label for="email" class="form-label fw-bold fs-6">Email</label>
+    <input
+      type="email"
+      id="email"
+      class="form-control form-control-lg"
+      required
+      name="email"
+      [(ngModel)]="customerToUpdate.email"
+      #emailModel="ngModel"
+    />
+    <div class="text-danger mt-1" *ngIf="emailModel.invalid && emailModel.touched">
+      Email is required
+    </div>
+  </div>
+
+  <!-- Phone -->
+  <div class="mb-4">
+    <label for="phone" class="form-label fw-bold fs-6">Phone</label>
+    <input
+      type="text"
+      id="phone"
+      class="form-control form-control-lg"
+      required
+      name="phone"
+      [(ngModel)]="customerToUpdate.phone"
+      #phoneModel="ngModel"
+    />
+    <div class="text-danger mt-1" *ngIf="phoneModel.invalid && phoneModel.touched">
+      Phone is required
+    </div>
+  </div>
+
+  <!-- Address -->
+  <div class="mb-4">
+    <label for="address" class="form-label fw-bold fs-6">Address</label>
+    <input
+      type="text"
+      id="address"
+      class="form-control form-control-lg"
+      required
+      name="address"
+      [(ngModel)]="customerToUpdate.address"
+      #addressModel="ngModel"
+    />
+    <div class="text-danger mt-1" *ngIf="addressModel.invalid && addressModel.touched">
+      Address is required
+    </div>
+  </div>
+
+  <!-- City -->
+  <div class="mb-4">
+    <label for="city" class="form-label fw-bold fs-6">City</label>
+    <input
+      type="text"
+      id="city"
+      class="form-control form-control-lg"
+      required
+      name="city"
+      [(ngModel)]="customerToUpdate.city"
+      #cityModel="ngModel"
+    />
+    <div class="text-danger mt-1" *ngIf="cityModel.invalid && cityModel.touched">
+      City is required
+    </div>
+  </div>
+
+  <!-- Membership Type -->
+  <div class="mb-4">
+    <label for="membershipType" class="form-label fw-bold fs-6">Membership Type</label>
+    <input
+      type="text"
+      id="membershipType"
+      class="form-control form-control-lg"
+      required
+      name="membershipType"
+      [(ngModel)]="customerToUpdate.membershipType"
+      #membershipModel="ngModel"
+    />
+    <div class="text-danger mt-1" *ngIf="membershipModel.invalid && membershipModel.touched">
+      Membership Type is required
+    </div>
+  </div>
+
+  <div class="text-center">
+    <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="registerForm.invalid">
+      Register
+    </button>
+  </div>
+</form>
+```
+
+  </div>
+</div>
+
+<hr class="my-5" />
+
+<!-- =====================
+ Customer Table
+====================== -->
+
+<div class="table-responsive mt-4">
+  <table class="table table-striped align-middle text-center">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>City</th>
+        <th>Membership</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+```
+<tbody>
+  <tr *ngFor="let customer of customerDetails">
+    <td>{{ customer.id }}</td>
+    <td>{{ customer.name }}</td>
+    <td>{{ customer.email }}</td>
+    <td>{{ customer.phone }}</td>
+    <td>{{ customer.address }}</td>
+    <td>{{ customer.city }}</td>
+    <td>{{ customer.membershipType }}</td>
+    <td>
+      <button class="btn btn-warning btn-sm me-2" (click)="edit(customer)">Edit</button>
+      <button class="btn btn-danger btn-sm" (click)="deleteCustomer(customer)">Delete</button>
+    </td>
+  </tr>
+</tbody>
+```
+
+  </table>
+</div>
+
+<!-- =====================
+ Update Form Modal
+====================== -->
+
+<div *ngIf="customerToUpdate.id" class="update-overlay">
+  <div class="update-card p-4 border border-light rounded shadow-sm">
+    <h2 class="mb-4 text-center">Update Customer</h2>
+
+```
+<form (ngSubmit)="updateCustomer()">
+  
+  <!-- Name -->
+  <div class="mb-3">
+    <label for="editName" class="form-label">Name</label>
+    <input
+      type="text"
+      id="editName"
+      class="form-control"
+      required
+      [(ngModel)]="customerToUpdate.name"
+      name="name"
+    />
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label for="editEmail" class="form-label">Email</label>
+    <input
+      type="email"
+      id="editEmail"
+      class="form-control"
+      required
+      [(ngModel)]="customerToUpdate.email"
+      name="email"
+    />
+  </div>
+
+  <!-- Phone -->
+  <div class="mb-3">
+    <label for="editPhone" class="form-label">Phone</label>
+    <input
+      type="text"
+      id="editPhone"
+      class="form-control"
+      required
+      [(ngModel)]="customerToUpdate.phone"
+      name="phone"
+    />
+  </div>
+
+  <!-- Address -->
+  <div class="mb-3">
+    <label for="editAddress" class="form-label">Address</label>
+    <input
+      type="text"
+      id="editAddress"
+      class="form-control"
+      required
+      [(ngModel)]="customerToUpdate.address"
+      name="address"
+    />
+  </div>
+
+  <!-- City -->
+  <div class="mb-3">
+    <label for="editCity" class="form-label">City</label>
+    <input
+      type="text"
+      id="editCity"
+      class="form-control"
+      required
+      [(ngModel)]="customerToUpdate.city"
+      name="city"
+    />
+  </div>
+
+  <!-- Membership -->
+  <div class="mb-3">
+    <label for="editMembership" class="form-label">Membership Type</label>
+    <input
+      type="text"
+      id="editMembership"
+      class="form-control"
+      required
+      [(ngModel)]="customerToUpdate.membershipType"
+      name="membershipType"
+    />
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button type="submit" class="btn btn-success btn-sm w-25">Update</button>
+    <button type="button" class="btn btn-secondary btn-sm w-25"
+      (click)="customerToUpdate = { id: undefined, name: '', email: '', phone: '', address: '', city: '', membershipType: '' }">
+      Cancel
+    </button>
+  </div>
+
+</form>
+```
+
+  </div>
+</div>
+
